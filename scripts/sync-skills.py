@@ -93,7 +93,7 @@ def commit_skills(message):
         validate(name, (ROOT / path).read_bytes())
     git('add', '--', *FILES.values())
     if git('diff', '--cached', '--name-only'):
-        git('-c', 'user.name=Никита Егоров', '-c', 'user.email=egorov.d.nikita@mail.ru',
+        git('-c', 'user.name=Никита Егоров', '-c', 'user.email=egorovdnikita@users.noreply.github.com',
             'commit', '-m', message)
     # Повторяем push и после предыдущей сетевой ошибки, даже без нового коммита.
     git('push', 'origin', 'HEAD:main')

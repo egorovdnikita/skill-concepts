@@ -17,7 +17,7 @@ class IntegrationTests(unittest.TestCase):
                     if ok:self.assertEqual(r.returncode,0,r.stderr)
                     return r
                 cmd('git','init','--bare',str(remote));cmd('git','init','-b','main')
-                cmd('git','config','user.name','Никита Егоров');cmd('git','config','user.email','egorov.d.nikita@mail.ru')
+                cmd('git','config','user.name','Никита Егоров');cmd('git','config','user.email','egorovdnikita@users.noreply.github.com')
                 (repo/'scripts').mkdir();shutil.copyfile(SOURCE/'scripts/sync-skills.py',repo/'scripts/sync-skills.py')
                 canonical=repo/'SKILL.md';canonical.write_text(f'---\nname: {name}\ndescription: test\n---\nbase\n')
                 mirror=home/f'.claude/skills/synced/bucket/{name}/SKILL.md';mirror.parent.mkdir(parents=True);mirror.write_bytes(canonical.read_bytes())
